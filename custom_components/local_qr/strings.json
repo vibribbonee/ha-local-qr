@@ -64,8 +64,8 @@
   "selector": {
     "security": {
       "options": {
-        "WPA": "WPA / WPA2 / WPA3",
-        "WEP": "WEP",
+        "wpa": "WPA / WPA2 / WPA3",
+        "wep": "WEP",
         "nopass": "Open network (no password)"
       }
     }

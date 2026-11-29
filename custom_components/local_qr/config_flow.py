@@ -24,7 +24,7 @@ def _fields(kind: str, current: dict, *, with_name: bool) -> vol.Schema:
     if kind == KIND_WIFI:
         fields[vol.Required(CONF_SSID, default=current.get(CONF_SSID, ""))] = _TEMPLATE
         fields[vol.Optional(CONF_PASSWORD, default=current.get(CONF_PASSWORD, ""))] = _TEMPLATE
-        fields[vol.Required(CONF_SECURITY, default=current.get(CONF_SECURITY, "WPA"))] = selector.SelectSelector(
+        fields[vol.Required(CONF_SECURITY, default=str(current.get(CONF_SECURITY, "wpa")).lower())] = selector.SelectSelector(
             selector.SelectSelectorConfig(options=list(SECURITY_TYPES), translation_key="security")
         )
         fields[vol.Required(CONF_HIDDEN, default=current.get(CONF_HIDDEN, False))] = selector.BooleanSelector()

@@ -27,3 +27,7 @@ def test_png_is_exactly_the_qr_matrix() -> None:
     for y, row in enumerate(expected):
         for x, dark in enumerate(row):
             assert (image.getpixel((x, y)) == 0) == bool(dark)
+
+
+def test_security_is_case_insensitive() -> None:
+    assert wifi_payload("Net", "pw", "wpa") == wifi_payload("Net", "pw", "WPA") == "WIFI:T:WPA;S:Net;P:pw;;"

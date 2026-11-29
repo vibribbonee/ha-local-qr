@@ -64,7 +64,7 @@ async def test_wifi_password_never_appears_in_state(hass, hass_client):
     entry = MockConfigEntry(domain=DOMAIN, title="Guest Wi-Fi", data={
         "kind": "wifi", "ssid": "{{ states('sensor.guest_wifi_details') }}",
         "password": "{{ state_attr('sensor.guest_wifi_details', 'password') }}",
-        "security": "WPA", "hidden": False,
+        "security": "wpa", "hidden": False,
     })
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)

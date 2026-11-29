@@ -12,4 +12,4 @@ CONF_HIDDEN = "hidden"
 
 KIND_TEXT = "text"
 KIND_WIFI = "wifi"
-SECURITY_TYPES = ("WPA", "WEP", "nopass")
+SECURITY_TYPES = ("wpa", "wep", "nopass")

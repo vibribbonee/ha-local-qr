@@ -99,7 +99,7 @@ class LocalQrImage(ImageEntity):
             password = values.get(CONF_PASSWORD, "")
             if password.lower() in _EMPTY:
                 password = ""
-            security = self._config.get(CONF_SECURITY, "WPA")
+            security = str(self._config.get(CONF_SECURITY, "wpa")).lower()
             if security != "nopass" and not password:
                 return None
             return wifi_payload(ssid, password, security, bool(self._config.get(CONF_HIDDEN)))

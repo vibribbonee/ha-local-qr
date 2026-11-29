@@ -15,12 +15,13 @@ def _escape(value: str) -> str:
     return value
 
 
-def wifi_payload(ssid: str, password: str = "", security: str = "WPA", hidden: bool = False) -> str:
+def wifi_payload(ssid: str, password: str = "", security: str = "wpa", hidden: bool = False) -> str:
     """The text phones read to join a network (WIFI:T:..;S:..;P:..;H:..;;)."""
+    security = str(security).lower()
     if security == "nopass" or not password:
         parts = ["T:nopass", f"S:{_escape(ssid)}"]
     else:
-        parts = [f"T:{security}", f"S:{_escape(ssid)}", f"P:{_escape(password)}"]
+        parts = [f"T:{security.upper()}", f"S:{_escape(ssid)}", f"P:{_escape(password)}"]
     if hidden:
         parts.append("H:true")
     return "WIFI:" + ";".join(parts) + ";;"
