@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "New QR code",
+        "description": "QR codes are drawn inside Home Assistant; nothing is sent to an online QR service.",
+        "menu_options": {
+          "text": "Text or link",
+          "wifi": "Wi-Fi network"
+        }
+      },
+      "text": {
+        "title": "Text or link",
+        "data": {
+          "name": "Name",
+          "content": "Text or link"
+        },
+        "data_description": {
+          "name": "Shown as the image entity's name, for example \"Party link\".",
+          "content": "Plain text, or a template such as {{ states('sensor.music_assistant_party_guest_url') }}. The QR code redraws when it changes."
+        }
+      },
+      "wifi": {
+        "title": "Wi-Fi network",
+        "description": "Phones that scan this code can join the network without typing the password.",
+        "data": {
+          "name": "Name",
+          "ssid": "Network name (SSID)",
+          "password": "Password",
+          "security": "Security",
+          "hidden": "Hidden network"
+        },
+        "data_description": {
+          "name": "For example \"Guest Wi-Fi\".",
+          "ssid": "Plain text or a template.",
+          "password": "Plain text, or a template that reads it from a sensor, such as {{ state_attr('sensor.guest_wifi_details', 'password') }}. It is never shown as an attribute.",
+          "security": "WPA covers WPA2 and WPA3.",
+          "hidden": "Turn on if the network does not broadcast its name."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit QR code",
+        "data": {
+          "content": "Text or link",
+          "ssid": "Network name (SSID)",
+          "password": "Password",
+          "security": "Security",
+          "hidden": "Hidden network"
+        },
+        "data_description": {
+          "content": "Plain text, or a template such as {{ states('sensor.music_assistant_party_guest_url') }}. The QR code redraws when it changes.",
+          "ssid": "Plain text or a template.",
+          "password": "Plain text, or a template that reads it from a sensor, such as {{ state_attr('sensor.guest_wifi_details', 'password') }}. It is never shown as an attribute.",
+          "security": "WPA covers WPA2 and WPA3.",
+          "hidden": "Turn on if the network does not broadcast its name."
+        }
+      }
+    }
+  },
+  "selector": {
+    "security": {
+      "options": {
+        "WPA": "WPA / WPA2 / WPA3",
+        "WEP": "WEP",
+        "nopass": "Open network (no password)"
+      }
+    }
+  }
+}

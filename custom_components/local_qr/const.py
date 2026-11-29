@@ -1,0 +1,15 @@
+"""Constants for Local QR Codes."""
+from __future__ import annotations
+
+DOMAIN = "local_qr"
+
+CONF_KIND = "kind"
+CONF_CONTENT = "content"
+CONF_SSID = "ssid"
+CONF_PASSWORD = "password"
+CONF_SECURITY = "security"
+CONF_HIDDEN = "hidden"
+
+KIND_TEXT = "text"
+KIND_WIFI = "wifi"
+SECURITY_TYPES = ("WPA", "WEP", "nopass")
