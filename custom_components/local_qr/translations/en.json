@@ -17,7 +17,7 @@
         },
         "data_description": {
           "name": "Shown as the image entity's name, for example \"Party link\".",
-          "content": "Plain text, or a template such as {{ states('sensor.music_assistant_party_guest_url') }}. The QR code redraws when it changes."
+          "content": "Plain text, or a template such as {{ states('sensor.party_link') }}. The QR code redraws when it changes."
         }
       },
       "wifi": {
@@ -33,7 +33,7 @@
         "data_description": {
           "name": "For example \"Guest Wi-Fi\".",
           "ssid": "Plain text or a template.",
-          "password": "Plain text, or a template that reads it from a sensor, such as {{ state_attr('sensor.guest_wifi_details', 'password') }}. It is never shown as an attribute.",
+          "password": "Plain text, or a template that reads it from a sensor, such as {{ state_attr('sensor.guest_network', 'password') }}. It is never shown as an attribute.",
           "security": "WPA covers WPA2 and WPA3.",
           "hidden": "Turn on if the network does not broadcast its name."
         }
@@ -52,9 +52,9 @@
           "hidden": "Hidden network"
         },
         "data_description": {
-          "content": "Plain text, or a template such as {{ states('sensor.music_assistant_party_guest_url') }}. The QR code redraws when it changes.",
+          "content": "Plain text, or a template such as {{ states('sensor.party_link') }}. The QR code redraws when it changes.",
           "ssid": "Plain text or a template.",
-          "password": "Plain text, or a template that reads it from a sensor, such as {{ state_attr('sensor.guest_wifi_details', 'password') }}. It is never shown as an attribute.",
+          "password": "Plain text, or a template that reads it from a sensor, such as {{ state_attr('sensor.guest_network', 'password') }}. It is never shown as an attribute.",
           "security": "WPA covers WPA2 and WPA3.",
           "hidden": "Turn on if the network does not broadcast its name."
         }

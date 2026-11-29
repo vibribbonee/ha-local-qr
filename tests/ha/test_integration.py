@@ -60,10 +60,10 @@ async def test_link_redraws_when_its_source_changes(hass, hass_client):
 
 
 async def test_wifi_password_never_appears_in_state(hass, hass_client):
-    hass.states.async_set("sensor.guest_wifi_details", "Guests", {"password": "hunter2-secret"})
+    hass.states.async_set("sensor.guest_network", "Guests", {"password": "hunter2-secret"})
     entry = MockConfigEntry(domain=DOMAIN, title="Guest Wi-Fi", data={
-        "kind": "wifi", "ssid": "{{ states('sensor.guest_wifi_details') }}",
-        "password": "{{ state_attr('sensor.guest_wifi_details', 'password') }}",
+        "kind": "wifi", "ssid": "{{ states('sensor.guest_network') }}",
+        "password": "{{ state_attr('sensor.guest_network', 'password') }}",
         "security": "wpa", "hidden": False,
     })
     entry.add_to_hass(hass)

@@ -4,7 +4,7 @@ QR codes for Home Assistant dashboards, drawn inside Home Assistant. Nothing is 
 
 ## What you can make
 
-- **Text or link:** any text, or a template such as `{{ states('sensor.music_assistant_party_guest_url') }}`. The code redraws when the text changes.
+- **Text or link:** any text, or a template such as `{{ states('sensor.party_link') }}`. The code redraws when the text changes.
 - **Wi-Fi network:** phones that scan it join the network without typing the password. The network name and password can be plain text or templates that read them from a sensor.
 
 Each QR code is an image entity, for example `image.guest_wi_fi`, to show with a Picture or Image card. The entity never exposes the text it encodes, so a Wi-Fi password does not appear in its attributes or history. While the source is empty or unavailable, the image is unavailable instead of showing a stale code.

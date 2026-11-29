@@ -8,5 +8,5 @@
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/vibribbonee/ha-local-qr/issues",
   "requirements": ["segno==1.6.6"],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
