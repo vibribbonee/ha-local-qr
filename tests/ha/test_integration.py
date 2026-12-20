@@ -4,6 +4,7 @@ from __future__ import annotations
 from http import HTTPStatus
 
 import pytest
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.data_entry_flow import FlowResultType, InvalidData
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -87,3 +88,24 @@ async def test_edit_an_existing_code(hass):
     await hass.async_block_till_done()
     assert entry.options["content"] == "hello again"
     assert hass.states.get("image.note").state != "unavailable"
+
+
+async def test_unloads_cleanly_and_stops_following_its_source(hass):
+    hass.states.async_set("sensor.party_url", "http://party.local/join/1")
+    entry = MockConfigEntry(domain=DOMAIN, title="Party link",
+                            data={"kind": "text", "content": "{{ states('sensor.party_url') }}"})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get("image.party_link").state != "unavailable"
+
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.NOT_LOADED
+    assert hass.states.get("image.party_link").state == "unavailable"
+    # A change after unloading reaches nobody (a leftover listener would redraw or raise).
+    hass.states.async_set("sensor.party_url", "http://party.local/join/2")
+    await hass.async_block_till_done()
+    assert hass.states.get("image.party_link").state == "unavailable"
+    assert await hass.config_entries.async_setup(entry.entry_id), "and can be set up again"
+    await hass.async_block_till_done()
