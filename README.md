@@ -2,30 +2,26 @@
 
 # Local QR Codes
 
-QR codes for Home Assistant dashboards, drawn inside Home Assistant. Nothing is sent to an online QR service, so a guest Wi-Fi password or a private link stays in your home.
+QR codes for Home Assistant dashboards, made inside Home Assistant. Nothing goes to an online QR service, so a guest Wi-Fi password or private link stays home.
 
 [![Add to Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vibribbonee&repository=ha-local-qr&category=integration)
 
+<img src="docs/wifi-card.png" alt="A guest Wi-Fi QR code on a dashboard" width="360">
+
 ## What you can make
 
-- **Text or link:** any text, or a template such as `{{ states('sensor.party_link') }}`. The code redraws when the text changes.
-- **Wi-Fi network:** phones that scan it join the network without typing the password. The network name and password can be plain text or templates that read them from a sensor.
+- **Text or link**, or a template like `{{ states('sensor.party_link') }}`. The code updates when the text does.
+- **Wi-Fi network**: scan to join without typing the password. Name and password can come from templates too.
 
-Each QR code is an image entity, for example `image.guest_wi_fi`, to show with a Picture or Image card. The entity never exposes the text it encodes, so a Wi-Fi password does not appear in its attributes or history. While the source is empty or unavailable, the image is unavailable instead of showing a stale code.
+Each code is an image entity, such as `image.guest_wi_fi`, for a Picture or Image card. It never exposes the text it encodes, so the password stays out of attributes and history. While the source is empty, the image is unavailable rather than showing an old code.
 
 ## Setup
 
-1. Install with the button above (or add the custom repository in the Marketplace, category Integration) and restart Home Assistant.
-2. Go to **Settings → Devices & services → Add integration → Local QR Codes**, choose **Text or link** or **Wi-Fi network**, and fill it in.
-3. Add the image entity to a dashboard. Use **Configure** on the entry to change what it encodes.
+1. Install with the button above and restart Home Assistant.
+2. **Settings → Devices & services → Add integration → Local QR Codes.** Pick **Text or link** or **Wi-Fi network**.
+3. Add the image to a dashboard. Change it later with **Configure**.
 
-## Replacing a QR service template
-
-If a template image builds its URL with a QR web service, for example `https://api.qrserver.com/v1/create-qr-code/?data=...`, the encoded text is sent to that service on every refresh. Create a Local QR code with the same text instead, point your card at the new image entity, and remove the old template.
-
-## Contributing
-
-Pull requests are welcome. Describe the change and how you tested it.
+Replacing a QR web service such as `api.qrserver.com` in a template? Make a Local QR code with the same text and point the card at it.
 
 ## License
 
