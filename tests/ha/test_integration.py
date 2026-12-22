@@ -109,3 +109,30 @@ async def test_unloads_cleanly_and_stops_following_its_source(hass):
     assert hass.states.get("image.party_link").state == "unavailable"
     assert await hass.config_entries.async_setup(entry.entry_id), "and can be set up again"
     await hass.async_block_till_done()
+
+
+async def _form(hass, kind):
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    return await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": kind})
+
+
+async def test_an_empty_code_is_refused_and_keeps_what_was_typed(hass):
+    result = await _form(hass, "text")
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"name": "Note", "content": "  "})
+    assert result["type"] is FlowResultType.FORM and result["errors"] == {"content": "empty"}
+    assert next(k for k in result["data_schema"].schema if k == "name").default() == "Note"
+
+
+async def test_text_too_long_for_a_code_is_refused_but_a_template_is_not(hass):
+    result = await _form(hass, "text")
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"name": "", "content": "x" * 2001})
+    assert result["errors"] == {"content": "too_long"}
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"name": "", "content": "{{ 'x' * 10 }}"})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+async def test_a_wifi_code_without_a_name_is_named_after_the_network(hass):
+    result = await _form(hass, "wifi")
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"name": "", "ssid": "Garden", "password": "", "security": "wpa", "hidden": False})
+    assert result["type"] is FlowResultType.CREATE_ENTRY and result["title"] == "Garden"

@@ -15,14 +15,13 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     CONF_CONTENT, CONF_HIDDEN, CONF_KIND, CONF_PASSWORD, CONF_SECURITY, CONF_SSID,
-    DOMAIN, KIND_WIFI,
+    DOMAIN, KIND_WIFI, MAX_PAYLOAD,
 )
 from .qr import render_png, wifi_payload
 
 _LOGGER = logging.getLogger(__name__)
 _EMPTY = {"", "unknown", "unavailable", "none"}
 # Version 40 with medium error correction holds about 2300 bytes.
-MAX_PAYLOAD = 2000
 
 
 async def async_setup_entry(

@@ -37,6 +37,10 @@
           "hidden": "On if the network hides its name."
         }
       }
+    },
+    "error": {
+      "empty": "Can't be empty.",
+      "too_long": "Too long for a QR code (2000 bytes at most)."
     }
   },
   "options": {
@@ -58,6 +62,10 @@
           "hidden": "On if the network hides its name."
         }
       }
+    },
+    "error": {
+      "empty": "Can't be empty.",
+      "too_long": "Too long for a QR code (2000 bytes at most)."
     }
   },
   "selector": {

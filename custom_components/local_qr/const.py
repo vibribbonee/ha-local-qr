@@ -13,3 +13,4 @@ CONF_HIDDEN = "hidden"
 KIND_TEXT = "text"
 KIND_WIFI = "wifi"
 SECURITY_TYPES = ("wpa", "wep", "nopass")
+MAX_PAYLOAD = 2000  # bytes: the most a QR code at this error correction holds

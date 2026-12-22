@@ -11,10 +11,25 @@ from homeassistant.helpers import selector
 
 from .const import (
     CONF_CONTENT, CONF_HIDDEN, CONF_KIND, CONF_PASSWORD, CONF_SECURITY, CONF_SSID,
-    DOMAIN, KIND_TEXT, KIND_WIFI, SECURITY_TYPES,
+    DOMAIN, KIND_TEXT, KIND_WIFI, MAX_PAYLOAD, SECURITY_TYPES,
 )
 
 _TEMPLATE = selector.TemplateSelector()
+
+
+def _literal(value: str) -> bool:
+    return "{{" not in value and "{%" not in value
+
+
+def _check(kind: str, data: dict) -> dict:
+    """Refuse what can only give an empty or impossible code (templates are checked when drawn)."""
+    field = CONF_SSID if kind == KIND_WIFI else CONF_CONTENT
+    value = str(data.get(field, "")).strip()
+    if not value:
+        return {field: "empty"}
+    if kind == KIND_TEXT and _literal(value) and len(value.encode()) > MAX_PAYLOAD:
+        return {field: "too_long"}
+    return {}
 
 
 def _fields(kind: str, current: dict, *, with_name: bool) -> vol.Schema:
@@ -49,12 +64,17 @@ class LocalQrConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     async def _async_step_kind(self, kind: str, user_input: dict | None):
         # The template selector itself rejects templates with syntax errors.
-        if user_input is not None:
+        errors = _check(kind, user_input) if user_input is not None else {}
+        if user_input is not None and not errors:
             data = {key: value for key, value in user_input.items() if key != CONF_NAME}
+            ssid = str(data.get(CONF_SSID, "")).strip()
+            fallback = ssid if kind == KIND_WIFI and _literal(ssid) else "QR code"
             return self.async_create_entry(
-                title=user_input[CONF_NAME].strip() or "QR code", data={CONF_KIND: kind, **data}
+                title=user_input[CONF_NAME].strip() or fallback, data={CONF_KIND: kind, **data}
             )
-        return self.async_show_form(step_id=kind, data_schema=_fields(kind, {}, with_name=True))
+        return self.async_show_form(
+            step_id=kind, data_schema=_fields(kind, user_input or {}, with_name=True), errors=errors
+        )
 
     @staticmethod
     @callback
@@ -68,6 +88,9 @@ class LocalQrOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None):
         current = {**self.config_entry.data, **self.config_entry.options}
         kind = current.get(CONF_KIND, KIND_TEXT)
-        if user_input is not None:
+        errors = _check(kind, user_input) if user_input is not None else {}
+        if user_input is not None and not errors:
             return self.async_create_entry(title="", data=user_input)
-        return self.async_show_form(step_id="init", data_schema=_fields(kind, current, with_name=False))
+        return self.async_show_form(
+            step_id="init", data_schema=_fields(kind, user_input or current, with_name=False), errors=errors
+        )
