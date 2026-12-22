@@ -3,6 +3,7 @@
     "step": {
       "user": {
         "title": "New QR code",
+        "description": "What should the code hold?",
         "menu_options": {
           "text": "Text or link",
           "wifi": "Wi-Fi network"
