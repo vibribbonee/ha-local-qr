@@ -3,7 +3,6 @@
     "step": {
       "user": {
         "title": "New QR code",
-        "description": "QR codes are drawn inside Home Assistant; nothing is sent to an online QR service.",
         "menu_options": {
           "text": "Text or link",
           "wifi": "Wi-Fi network"
@@ -16,13 +15,13 @@
           "content": "Text or link"
         },
         "data_description": {
-          "name": "Shown as the image entity's name, for example \"Party link\".",
-          "content": "Plain text, or a template such as {{ states('sensor.party_link') }}. The QR code redraws when it changes."
+          "name": "For example \"Party link\".",
+          "content": "Text, or a template. The code redraws when it changes."
         }
       },
       "wifi": {
         "title": "Wi-Fi network",
-        "description": "Phones that scan this code can join the network without typing the password.",
+        "description": "Scan to join without typing the password.",
         "data": {
           "name": "Name",
           "ssid": "Network name (SSID)",
@@ -33,9 +32,9 @@
         "data_description": {
           "name": "For example \"Guest Wi-Fi\".",
           "ssid": "Plain text or a template.",
-          "password": "Plain text, or a template that reads it from a sensor, such as {{ state_attr('sensor.guest_network', 'password') }}. It is never shown as an attribute.",
+          "password": "Text, or a template. Never shown as an attribute.",
           "security": "WPA covers WPA2 and WPA3.",
-          "hidden": "Turn on if the network does not broadcast its name."
+          "hidden": "On if the network hides its name."
         }
       }
     }
@@ -52,11 +51,11 @@
           "hidden": "Hidden network"
         },
         "data_description": {
-          "content": "Plain text, or a template such as {{ states('sensor.party_link') }}. The QR code redraws when it changes.",
+          "content": "Text, or a template. The code redraws when it changes.",
           "ssid": "Plain text or a template.",
-          "password": "Plain text, or a template that reads it from a sensor, such as {{ state_attr('sensor.guest_network', 'password') }}. It is never shown as an attribute.",
+          "password": "Text, or a template. Never shown as an attribute.",
           "security": "WPA covers WPA2 and WPA3.",
-          "hidden": "Turn on if the network does not broadcast its name."
+          "hidden": "On if the network hides its name."
         }
       }
     }

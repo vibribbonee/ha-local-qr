@@ -107,6 +107,13 @@ class LocalQrImage(ImageEntity):
         return None if content.lower() in _EMPTY else content
 
     async def _async_redraw(self, values: dict[str, str]) -> None:
+        before = self._problem
+        await self._async_draw(values)
+        if self._problem and self._problem != before:
+            # Unavailable entities hide their attributes, so say it in the log too.
+            _LOGGER.warning("%s: %s", self.entity_id, self._problem)
+
+    async def _async_draw(self, values: dict[str, str]) -> None:
         payload = self._payload(values)
         if payload is None:
             self._problem = "The source text is empty or unavailable"
