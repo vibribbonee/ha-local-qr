@@ -38,7 +38,8 @@ def _fields(kind: str, current: dict, *, with_name: bool) -> vol.Schema:
         fields[vol.Required(CONF_NAME, default=current.get(CONF_NAME, ""))] = selector.TextSelector()
     if kind == KIND_WIFI:
         fields[vol.Required(CONF_SSID, default=current.get(CONF_SSID, ""))] = _TEMPLATE
-        fields[vol.Optional(CONF_PASSWORD, default=current.get(CONF_PASSWORD, ""))] = _TEMPLATE
+        # Suggested, not a default: a default would come back when the field is emptied.
+        fields[vol.Optional(CONF_PASSWORD, description={"suggested_value": current.get(CONF_PASSWORD, "")})] = _TEMPLATE
         fields[vol.Required(CONF_SECURITY, default=str(current.get(CONF_SECURITY, "wpa")).lower())] = selector.SelectSelector(
             selector.SelectSelectorConfig(options=list(SECURITY_TYPES), translation_key="security")
         )
@@ -90,7 +91,8 @@ class LocalQrOptionsFlow(config_entries.OptionsFlow):
         kind = current.get(CONF_KIND, KIND_TEXT)
         errors = _check(kind, user_input) if user_input is not None else {}
         if user_input is not None and not errors:
-            return self.async_create_entry(title="", data=user_input)
+            cleared = {CONF_PASSWORD: ""} if kind == KIND_WIFI else {}
+            return self.async_create_entry(title="", data={**cleared, **user_input})
         return self.async_show_form(
             step_id="init", data_schema=_fields(kind, user_input or current, with_name=False), errors=errors
         )

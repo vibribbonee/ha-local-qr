@@ -136,3 +136,15 @@ async def test_a_wifi_code_without_a_name_is_named_after_the_network(hass):
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {"name": "", "ssid": "Garden", "password": "", "security": "wpa", "hidden": False})
     assert result["type"] is FlowResultType.CREATE_ENTRY and result["title"] == "Garden"
+
+
+async def test_a_wifi_password_can_be_emptied(hass):
+    entry = MockConfigEntry(domain=DOMAIN, title="Garden", data={
+        "kind": "wifi", "ssid": "Garden", "password": "secret", "security": "wpa", "hidden": False})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"ssid": "Garden", "security": "wpa", "hidden": False})  # emptied: not sent
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert entry.options["password"] == ""
