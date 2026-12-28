@@ -4,7 +4,7 @@
 
 QR codes for Home Assistant dashboards, made inside Home Assistant. Nothing goes to an online QR service, so a guest Wi-Fi password or private link stays home.
 
-[![Add to Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vibribbonee&repository=ha-local-qr&category=integration)
+[![Add to Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=oddgadgets&repository=ha-local-qr&category=integration)
 
 <img src="docs/wifi-card.png" alt="A guest Wi-Fi QR code on a dashboard" width="360">
 
