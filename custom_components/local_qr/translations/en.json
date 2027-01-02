@@ -32,8 +32,8 @@
         },
         "data_description": {
           "name": "For example \"Guest Wi-Fi\".",
-          "ssid": "Plain text or a template.",
-          "password": "Text, or a template. Never shown as an attribute.",
+          "ssid": "The network name.",
+          "password": "Only in the code, never shown as text.",
           "security": "WPA covers WPA2 and WPA3.",
           "hidden": "On if the network hides its name."
         }
@@ -57,8 +57,8 @@
         },
         "data_description": {
           "content": "Text, or a template. The code redraws when it changes.",
-          "ssid": "Plain text or a template.",
-          "password": "Text, or a template. Never shown as an attribute.",
+          "ssid": "The network name.",
+          "password": "Only in the code, never shown as text.",
           "security": "WPA covers WPA2 and WPA3.",
           "hidden": "On if the network hides its name."
         }
